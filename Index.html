@@ -1,0 +1,1056 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<title>PixelForge AI — Image Upscaler</title>
+
+<style>
+:root {
+  --bg:#08090d;
+  --panel:#11141c;
+  --border:#282e3a;
+  --muted:#858d9d;
+  --text:#f5f6fa;
+  --green:#b7ff72;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
+}
+
+button,input,select {
+  font:inherit;
+}
+
+.container {
+  width:min(1000px,calc(100% - 32px));
+  margin:auto;
+}
+
+nav {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff10;
+}
+
+.logo {
+  font-size:19px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.logo span {
+  color:var(--green);
+}
+
+.nav-tag {
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--green);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:9px 13px;
+}
+
+.hero {
+  text-align:center;
+  padding:65px 0 35px;
+}
+
+.eyebrow {
+  color:var(--green);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:4px;
+}
+
+h1 {
+  font-size:clamp(40px,8vw,68px);
+  letter-spacing:-3px;
+  margin:17px 0;
+}
+
+h1 span {
+  color:var(--green);
+}
+
+.hero p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+}
+
+.studio {
+  background:linear-gradient(145deg,#151923,#101219);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 25px 90px #0007;
+}
+
+.section-title {
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
+
+.upload {
+  min-height:220px;
+  border:1px dashed #495263;
+  background:#0b0e14;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+  padding:20px;
+}
+
+.upload:hover,
+.upload.drag {
+  border-color:var(--green);
+  background:#b7ff7208;
+}
+
+.upload-icon {
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  border-radius:16px;
+  background:#b7ff7210;
+  color:var(--green);
+  font-size:30px;
+  margin-bottom:16px;
+}
+
+.upload p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:10px;
+}
+
+.upload strong {
+  color:var(--green);
+}
+
+#file {
+  display:none;
+}
+
+.settings {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:22px;
+}
+
+.field label {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:9px;
+}
+
+select,
+input {
+  width:100%;
+  padding:14px;
+  background:#090c12;
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:white;
+  outline:none;
+}
+
+select:focus,
+input:focus {
+  border-color:var(--green);
+}
+
+.api-settings {
+  margin-top:25px;
+  padding:20px;
+  background:#0b0e14;
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+
+.api-settings h3 {
+  color:var(--green);
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:8px;
+}
+
+.api-settings p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+}
+
+.api-settings label {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+  margin:17px 0 8px;
+}
+
+.key-wrap {
+  display:flex;
+  gap:8px;
+}
+
+.key-wrap input {
+  flex:1;
+  min-width:0;
+}
+
+.show-key {
+  padding:0 15px;
+  background:#1b222d;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  cursor:pointer;
+}
+
+.small-button {
+  width:100%;
+  margin-top:14px;
+  padding:13px;
+  background:#1b222d;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  cursor:pointer;
+}
+
+.api-status {
+  margin-top:12px;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.provider-info {
+  margin-top:16px;
+  padding:13px;
+  background:#111720;
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+}
+
+.provider-info strong {
+  color:white;
+}
+
+.mode {
+  margin-top:20px;
+  border:1px solid var(--border);
+  background:#0c1016;
+  padding:15px;
+  border-radius:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.mode small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.mode strong {
+  display:block;
+  color:var(--green);
+  font-size:25px;
+  margin-top:5px;
+}
+
+.mode span {
+  color:var(--muted);
+  font-size:11px;
+  text-align:right;
+}
+
+.run {
+  margin-top:20px;
+  width:100%;
+  border:0;
+  background:var(--green);
+  color:#10150c;
+  padding:16px;
+  border-radius:11px;
+  font-size:13px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.run:hover {
+  background:#d1ff9e;
+}
+
+.run:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.status {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:15px;
+  min-height:18px;
+}
+
+.previews {
+  display:none;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-top:22px;
+}
+
+.preview {
+  background:#090c12;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  min-width:0;
+}
+
+.preview-title {
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  letter-spacing:1px;
+  margin-bottom:12px;
+}
+
+.preview-title span:last-child {
+  color:var(--green);
+}
+
+.preview img {
+  width:100%;
+  height:230px;
+  object-fit:contain;
+  background:#11151d;
+  border-radius:8px;
+}
+
+.dimensions {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:10px;
+}
+
+.download {
+  display:none;
+  width:100%;
+  padding:15px;
+  margin-top:15px;
+  border:1px solid #b7ff7250;
+  background:#b7ff7210;
+  color:var(--green);
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+footer {
+  text-align:center;
+  padding:35px 0;
+  color:#5f6878;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+@media(max-width:600px) {
+  .hero {
+    padding-top:48px;
+  }
+
+  .studio {
+    padding:13px;
+  }
+
+  .settings,
+  .previews {
+    grid-template-columns:1fr;
+  }
+
+  .preview img {
+    height:190px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<nav>
+  <div class="logo">PIXEL<span>/</span>FORGE</div>
+  <div class="nav-tag">AI IMAGE UPSCALER</div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">NEXT GENERATION IMAGE UPSCALING</div>
+  <h1>Upgrade your <span>pixels.</span></h1>
+  <p>
+    One studio. Multiple supported AI engines.<br>
+    Transform low-resolution images into higher-resolution images.
+  </p>
+</header>
+
+<section class="studio">
+
+  <div class="section-title">01 / UPLOAD IMAGE</div>
+
+  <input
+    type="file"
+    id="file"
+    accept="image/png,image/jpeg,image/webp"
+  >
+
+  <label class="upload" id="upload" for="file">
+    <div class="upload-icon">↑</div>
+    <h3>Drop your image here</h3>
+    <p>or <strong>browse files</strong></p>
+    <p>PNG · JPG · WEBP · MAX 20 MB</p>
+  </label>
+
+  <div class="section-title" style="margin-top:27px">
+    02 / AI CONFIGURATION
+  </div>
+
+  <div class="settings">
+
+    <div class="field">
+      <label for="provider">AI PROVIDER</label>
+      <select id="provider">
+        <option value="real-esrgan">Real-ESRGAN</option>
+        <option value="replicate">Replicate</option>
+        <option value="custom">Custom AI Backend</option>
+        <option value="openai">OpenAI (compatible backend required)</option>
+        <option value="grok">Grok / xAI (compatible backend required)</option>
+        <option value="groq">Groq (compatible backend required)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="scale">UPSCALE FACTOR</label>
+      <select id="scale">
+        <option value="2">2× UPSCALING</option>
+        <option value="4" selected>4× UPSCALING</option>
+        <option value="8">8× UPSCALING</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="api-settings">
+
+    <h3>03 / API PROVIDER SETTINGS</h3>
+    <p>Configure your provider connection. Your API key is temporary and will not be saved in browser storage.</p>
+
+    <label for="apiProvider">API PROVIDER</label>
+    <select id="apiProvider">
+      <option value="real-esrgan">Real-ESRGAN</option>
+      <option value="replicate">Replicate</option>
+      <option value="custom">Custom API</option>
+      <option value="openai">OpenAI</option>
+      <option value="grok">Grok / xAI</option>
+      <option value="groq">Groq</option>
+    </select>
+
+    <label for="apiKey">API KEY</label>
+
+    <div class="key-wrap">
+      <input
+        type="password"
+        id="apiKey"
+        placeholder="••••••••••••••••"
+        autocomplete="new-password"
+        spellcheck="false"
+      >
+
+      <button class="show-key" type="button" id="toggleKey">
+        SHOW
+      </button>
+    </div>
+
+    <label for="apiEndpoint">BACKEND URL</label>
+
+    <input
+      type="url"
+      id="apiEndpoint"
+      placeholder="https://your-backend.example.com"
+      autocomplete="url"
+    >
+
+    <button class="small-button" id="saveSettings" type="button">
+      SAVE TEMPORARY SETTINGS
+    </button>
+
+    <button class="small-button" id="clearSettings" type="button">
+      CLEAR API KEY
+    </button>
+
+    <div class="api-status" id="apiStatus">
+      API settings not configured.
+    </div>
+
+  </div>
+
+  <div class="provider-info" id="providerInfo">
+    <strong>Real-ESRGAN</strong><br>
+    Dedicated image super-resolution engine. Requires a compatible backend.
+  </div>
+
+  <div class="mode">
+    <div>
+      <small>PROCESSING TASK</small>
+      <strong>IMAGE UPSCALING</strong>
+    </div>
+
+    <span>
+      Image processing only<br>
+      No chatbot · No prompts
+    </span>
+  </div>
+
+  <button class="run" id="run" disabled>
+    START AI UPSCALING ↗
+  </button>
+
+  <div class="status" id="status">
+    Upload an image to get started.
+  </div>
+
+  <div class="previews" id="previews">
+
+    <div class="preview">
+      <div class="preview-title">
+        <span>ORIGINAL</span>
+        <span>INPUT</span>
+      </div>
+
+      <img id="original" alt="Original image">
+
+      <div class="dimensions" id="originalDimensions"></div>
+    </div>
+
+    <div class="preview">
+      <div class="preview-title">
+        <span>RESULT</span>
+        <span>AI UPSCALED</span>
+      </div>
+
+      <img id="result" alt="Upscaled result">
+
+      <div class="dimensions" id="resultDimensions">
+        Waiting for processing
+      </div>
+    </div>
+
+  </div>
+
+  <button class="download" id="download">
+    ↓ DOWNLOAD UPSCALED IMAGE
+  </button>
+
+</section>
+
+<footer>
+  PIXELFORGE · AI IMAGE UPSCALING STUDIO
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+// =====================================
+// CONFIGURATION
+// =====================================
+
+// Same-origin backend by default.
+// API key is never written to browser storage.
+
+const DEFAULT_BACKEND = "";
+const MAX_FILE_SIZE = 20 * 1024 * 1024;
+
+const $ = id => document.getElementById(id);
+
+let selectedFile = null;
+let originalURL = null;
+let resultURL = null;
+
+let temporaryAPIKey = "";
+let temporaryBackend = "";
+let temporaryProvider = "";
+
+// =====================================
+// PROVIDER INFORMATION
+// =====================================
+
+const descriptions = {
+  "real-esrgan":
+    "<strong>Real-ESRGAN</strong><br>Dedicated image super-resolution model. Requires a Real-ESRGAN-compatible inference backend.",
+
+  "replicate":
+    "<strong>Replicate</strong><br>Uses a configured hosted image-upscaling model. Your backend must implement its model-specific input and output format.",
+
+  "custom":
+    "<strong>Custom AI Backend</strong><br>Connect an external image-upscaling backend using your configured API endpoint.",
+
+  "openai":
+    "<strong>OpenAI</strong><br>Requires a separate compatible image-upscaling service. OpenAI image generation is not the same as native super-resolution.",
+
+  "grok":
+    "<strong>Grok / xAI</strong><br>Requires a compatible image-upscaling service. General image generation does not automatically provide super-resolution.",
+
+  "groq":
+    "<strong>Groq</strong><br>Requires a compatible image-upscaling model or external inference backend."
+};
+
+$("provider").addEventListener("change", () => {
+  $("providerInfo").innerHTML =
+    descriptions[$("provider").value];
+
+  $("apiProvider").value = $("provider").value;
+});
+
+$("apiProvider").addEventListener("change", () => {
+  $("provider").value = $("apiProvider").value;
+
+  $("providerInfo").innerHTML =
+    descriptions[$("provider").value];
+});
+
+// =====================================
+// API KEY SHOW / HIDE
+// =====================================
+
+$("toggleKey").addEventListener("click", () => {
+
+  const keyInput = $("apiKey");
+
+  if (keyInput.type === "password") {
+    keyInput.type = "text";
+    $("toggleKey").textContent = "HIDE";
+  } else {
+    keyInput.type = "password";
+    $("toggleKey").textContent = "SHOW";
+  }
+
+});
+
+// =====================================
+// TEMPORARY SETTINGS
+// =====================================
+
+$("saveSettings").addEventListener("click", async () => {
+
+  const provider = $("apiProvider").value;
+  const key = $("apiKey").value.trim();
+  const endpoint = $("apiEndpoint").value.trim();
+
+  const status = $("apiStatus");
+
+  if (!key || !endpoint) {
+    status.textContent =
+      "Enter your API key and backend URL.";
+    return;
+  }
+
+  let parsed;
+
+  try {
+    parsed = new URL(endpoint);
+
+    if (parsed.protocol !== "https:" &&
+        parsed.hostname !== "localhost" &&
+        parsed.hostname !== "127.0.0.1") {
+      throw new Error("HTTPS is required.");
+    }
+
+  } catch (error) {
+    status.textContent =
+      "Enter a valid secure backend URL.";
+    return;
+  }
+
+  temporaryAPIKey = key;
+  temporaryBackend = endpoint.replace(/\/+$/, "");
+  temporaryProvider = provider;
+
+  // Clear the visible input immediately.
+  $("apiKey").value = "";
+
+  $("apiKey").type = "password";
+  $("toggleKey").textContent = "SHOW";
+
+  status.textContent =
+    "Settings held temporarily in page memory.";
+
+  status.textContent +=
+    " Backend connection has not yet been verified.";
+});
+
+// =====================================
+// CLEAR TEMPORARY KEY
+// =====================================
+
+$("clearSettings").addEventListener("click", () => {
+
+  temporaryAPIKey = "";
+  temporaryBackend = "";
+  temporaryProvider = "";
+
+  $("apiKey").value = "";
+  $("apiEndpoint").value = "";
+
+  $("apiKey").type = "password";
+  $("toggleKey").textContent = "SHOW";
+
+  $("apiStatus").textContent =
+    "Temporary API settings cleared.";
+
+});
+
+// =====================================
+// CLEAR KEY WHEN PAGE IS CLOSED
+// =====================================
+
+window.addEventListener("pagehide", () => {
+
+  temporaryAPIKey = "";
+  temporaryBackend = "";
+  temporaryProvider = "";
+
+  if (originalURL) URL.revokeObjectURL(originalURL);
+  if (resultURL) URL.revokeObjectURL(resultURL);
+
+});
+
+// =====================================
+// IMAGE DIMENSIONS
+// =====================================
+
+function getDimensions(file) {
+
+  return new Promise((resolve, reject) => {
+
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+
+    img.onload = () => {
+
+      resolve({
+        width: img.naturalWidth,
+        height: img.naturalHeight
+      });
+
+      URL.revokeObjectURL(url);
+    };
+
+    img.onerror = () => {
+
+      URL.revokeObjectURL(url);
+
+      reject(new Error("Could not read image."));
+    };
+
+    img.src = url;
+
+  });
+
+}
+
+// =====================================
+// IMAGE UPLOAD
+// =====================================
+
+async function selectImage(file) {
+
+  if (!file) return;
+
+  const allowed = [
+    "image/png",
+    "image/jpeg",
+    "image/webp"
+  ];
+
+  if (!allowed.includes(file.type)) {
+
+    $("status").textContent =
+      "Unsupported image format.";
+
+    return;
+  }
+
+  if (file.size > MAX_FILE_SIZE) {
+
+    $("status").textContent =
+      "Maximum upload size is 20 MB.";
+
+    return;
+  }
+
+  selectedFile = file;
+
+  if (originalURL) URL.revokeObjectURL(originalURL);
+  if (resultURL) URL.revokeObjectURL(resultURL);
+
+  originalURL = URL.createObjectURL(file);
+  resultURL = null;
+
+  $("original").src = originalURL;
+  $("result").removeAttribute("src");
+
+  $("download").style.display = "none";
+  $("previews").style.display = "grid";
+
+  $("run").disabled = true;
+
+  try {
+
+    const size = await getDimensions(file);
+
+    $("originalDimensions").textContent =
+      `${size.width} × ${size.height} PX`;
+
+    $("resultDimensions").textContent =
+      `${size.width * Number($("scale").value)} × ${size.height * Number($("scale").value)} PX TARGET`;
+
+    $("status").textContent =
+      "Image ready: " + file.name;
+
+    $("run").disabled = false;
+
+  } catch (error) {
+
+    selectedFile = null;
+    $("status").textContent = error.message;
+
+  }
+
+}
+
+$("file").addEventListener("change", event => {
+
+  selectImage(event.target.files[0]);
+
+  event.target.value = "";
+
+});
+
+// =====================================
+// DRAG AND DROP
+// =====================================
+
+["dragenter", "dragover"].forEach(event => {
+
+  $("upload").addEventListener(event, e => {
+
+    e.preventDefault();
+    $("upload").classList.add("drag");
+
+  });
+
+});
+
+["dragleave", "drop"].forEach(event => {
+
+  $("upload").addEventListener(event, e => {
+
+    e.preventDefault();
+    $("upload").classList.remove("drag");
+
+  });
+
+});
+
+$("upload").addEventListener("drop", e => {
+
+  selectImage(e.dataTransfer.files[0]);
+
+});
+
+// =====================================
+// UPSCALE FACTOR
+// =====================================
+
+$("scale").addEventListener("change", async () => {
+
+  if (!selectedFile) return;
+
+  const size = await getDimensions(selectedFile);
+  const scale = Number($("scale").value);
+
+  $("resultDimensions").textContent =
+    `${size.width * scale} × ${size.height * scale} PX TARGET`;
+
+});
+
+// =====================================
+// AI IMAGE UPSCALING
+// =====================================
+
+$("run").addEventListener("click", async () => {
+
+  if (!selectedFile) return;
+
+  const provider = $("provider").value;
+
+  // Use same-origin API if no external endpoint is configured.
+  const backend = temporaryBackend || DEFAULT_BACKEND;
+
+  if (!backend) {
+
+    $("status").textContent =
+      "Configure a backend URL in API Provider Settings first.";
+
+    return;
+  }
+
+  if (temporaryProvider && temporaryProvider !== provider) {
+
+    $("status").textContent =
+      "Your saved temporary API provider does not match the selected engine.";
+
+    return;
+  }
+
+  $("run").disabled = true;
+  $("download").style.display = "none";
+
+  $("status").textContent =
+    "Sending image to AI upscaling backend...";
+
+  try {
+
+    const data = new FormData();
+
+    data.append("image", selectedFile);
+    data.append("provider", provider);
+    data.append("scale", $("scale").value);
+
+    const headers = {};
+
+    // This is sent only to the configured HTTPS backend.
+    // Never send the key to an arbitrary AI provider from this page.
+    if (temporaryAPIKey) {
+      headers["Authorization"] =
+        "Bearer " + temporaryAPIKey;
+    }
+
+    const response = await fetch(
+      backend + "/api/upscale",
+      {
+        method: "POST",
+        headers,
+        body: data
+      }
+    );
+
+    if (!response.ok) {
+
+      let message = "Image upscaling failed.";
+
+      try {
+        const error = await response.json();
+        if (error.error) message = error.error;
+      } catch {}
+
+      throw new Error(message);
+
+    }
+
+    const image = await response.blob();
+
+    if (!image.type.startsWith("image/")) {
+
+      throw new Error(
+        "The server did not return a valid image."
+      );
+
+    }
+
+    if (resultURL) URL.revokeObjectURL(resultURL);
+
+    resultURL = URL.createObjectURL(image);
+
+    $("result").src = resultURL;
+
+    const size = await getDimensions(image);
+
+    $("resultDimensions").textContent =
+      `${size.width} × ${size.height} PX`;
+
+    $("download").style.display = "block";
+
+    $("status").textContent =
+      "Successfully upscaled using " + provider + ".";
+
+  } catch (error) {
+
+    $("status").textContent =
+      error.message;
+
+  } finally {
+
+    $("run").disabled = !selectedFile;
+
+  }
+
+});
+
+// =====================================
+// DOWNLOAD IMAGE
+// =====================================
+
+$("download").addEventListener("click", () => {
+
+  if (!resultURL) return;
+
+  const link = document.createElement("a");
+
+  link.href = resultURL;
+  link.download = "pixelforge-upscaled.png";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+});
+
+</script>
+</body>
+</html>
