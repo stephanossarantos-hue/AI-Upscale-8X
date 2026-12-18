@@ -5,113 +5,224 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PixelForge AI</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#090b12;color:#f5f5ff;
+ margin:0;
+ background:#090b12;
+ color:#f5f5ff;
  font-family:Arial,sans-serif
 }
+
 header{
- padding:20px 6%;border-bottom:1px solid #252b3b;
- display:flex;justify-content:space-between;align-items:center
+ padding:20px 6%;
+ border-bottom:1px solid #252b3b;
+ display:flex;
+ justify-content:space-between;
+ align-items:center
 }
+
 .logo{font-size:22px;font-weight:800}
 .logo span{color:#9872ff}
 .status{color:#55dfae;font-size:12px}
-main{max-width:1050px;margin:35px auto;padding:0 18px}
+
+main{
+ max-width:1050px;
+ margin:35px auto;
+ padding:0 18px
+}
+
 .intro{text-align:center;margin-bottom:28px}
 .intro h1{font-size:36px;margin:0 0 10px}
-.intro p{color:#929bb0}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.intro p{color:#929bb0;line-height:1.5}
+
+.layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px
+}
+
 .panel{
- background:#121725;border:1px solid #283044;
- border-radius:15px;padding:20px;min-width:0
+ background:#121725;
+ border:1px solid #283044;
+ border-radius:15px;
+ padding:20px;
+ min-width:0
 }
+
 h2{font-size:17px;margin:0 0 16px}
+
 .upload{
- min-height:210px;border:2px dashed #46506b;
- border-radius:12px;background:#0d111c;
- display:flex;flex-direction:column;justify-content:center;
- align-items:center;text-align:center;padding:20px;cursor:pointer
+ min-height:210px;
+ border:2px dashed #46506b;
+ border-radius:12px;
+ background:#0d111c;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:20px;
+ cursor:pointer
 }
+
 .upload:hover{border-color:#9872ff}
-.upload .symbol{font-size:40px;margin-bottom:12px}
+.symbol{font-size:40px;margin-bottom:12px}
 .upload small{color:#929bb0;margin-top:8px}
+
 #fileInput{display:none}
+
 .preview{display:none;margin-top:15px}
+
 .preview img{
- width:100%;max-height:270px;object-fit:contain;
- background:#080a10;border-radius:10px
+ width:100%;
+ max-height:270px;
+ object-fit:contain;
+ background:#080a10;
+ border-radius:10px
 }
-.fileinfo{font-size:12px;color:#aab2c5;margin-top:8px}
-.field{margin-bottom:15px}
-label{display:block;font-size:13px;font-weight:bold;margin-bottom:8px}
-input,select{
- width:100%;padding:12px;background:#0a0e18;
- border:1px solid #30394e;border-radius:9px;
- color:white;font-size:14px;outline:none
-}
-input:focus,select:focus{border-color:#9872ff}
-.keyrow{display:flex;gap:8px}
-.keyrow input{min-width:0}
-button{cursor:pointer;font-size:14px}
-.secondary{
- padding:11px 14px;background:#20283a;color:white;
- border:1px solid #39435a;border-radius:9px
-}
-.primary{
- width:100%;padding:15px;border:0;border-radius:10px;
- background:linear-gradient(110deg,#8855ee,#557df8);
- color:white;font-weight:bold;font-size:15px
-}
-.primary:disabled{opacity:.5;cursor:not-allowed}
-.settings-toggle{
- background:none;border:0;color:#bba3ff;
- padding:5px 0;margin:3px 0 15px
-}
-.settings{display:none}
-.settings.open{display:block}
-.hint{font-size:11px;color:#929bb0;line-height:1.5;margin-top:7px}
-.result{margin-top:18px}
-.empty{
- min-height:140px;border:1px dashed #30394e;
- border-radius:10px;display:flex;justify-content:center;
- align-items:center;color:#929bb0;text-align:center;padding:20px
-}
-#resultPreview{display:none}
-#resultImage{
- width:100%;max-height:500px;object-fit:contain;
- background:#080a10;border-radius:10px
-}
-.download{
- display:block;text-align:center;text-decoration:none;
- padding:13px;background:#17402f;color:#78edb9;
- border-radius:9px;margin-top:12px;font-weight:bold
-}
-.message{
- display:none;padding:12px;margin-top:14px;
- border-radius:9px;font-size:13px;line-height:1.5;
+
+.fileinfo{
+ font-size:12px;
+ color:#aab2c5;
+ margin-top:8px;
  overflow-wrap:anywhere
 }
+
+.field{margin-bottom:15px}
+
+label{
+ display:block;
+ font-size:13px;
+ font-weight:bold;
+ margin-bottom:8px
+}
+
+select,input{
+ width:100%;
+ padding:12px;
+ background:#0a0e18;
+ border:1px solid #30394e;
+ border-radius:9px;
+ color:white;
+ font-size:14px;
+ outline:none
+}
+
+select:focus,input:focus{border-color:#9872ff}
+
+button{cursor:pointer;font-size:14px}
+
+.secondary{
+ padding:11px 14px;
+ background:#20283a;
+ color:white;
+ border:1px solid #39435a;
+ border-radius:9px
+}
+
+.primary{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:10px;
+ background:linear-gradient(110deg,#8855ee,#557df8);
+ color:white;
+ font-weight:bold;
+ font-size:15px
+}
+
+.primary:disabled{opacity:.5;cursor:not-allowed}
+
+.result{margin-top:18px}
+
+.empty{
+ min-height:140px;
+ border:1px dashed #30394e;
+ border-radius:10px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ color:#929bb0;
+ text-align:center;
+ padding:20px
+}
+
+#resultPreview{display:none}
+
+#resultImage{
+ width:100%;
+ max-height:500px;
+ object-fit:contain;
+ background:#080a10;
+ border-radius:10px
+}
+
+.download{
+ display:block;
+ text-align:center;
+ text-decoration:none;
+ padding:13px;
+ background:#17402f;
+ color:#78edb9;
+ border-radius:9px;
+ margin-top:12px;
+ font-weight:bold
+}
+
+.message{
+ display:none;
+ padding:12px;
+ margin-top:14px;
+ border-radius:9px;
+ font-size:13px;
+ line-height:1.5;
+ overflow-wrap:anywhere
+}
+
 .error{display:block;background:#361a25;color:#ff9eae}
 .success{display:block;background:#153328;color:#82e6b8}
 .info{display:block;background:#192944;color:#a9c5ff}
+
 .progress{
- display:none;height:6px;background:#293147;
- margin-top:14px;border-radius:10px;overflow:hidden
+ display:none;
+ height:6px;
+ background:#293147;
+ margin-top:14px;
+ border-radius:10px;
+ overflow:hidden
 }
+
 .progress div{
- width:35%;height:100%;background:#9872ff;
+ width:35%;
+ height:100%;
+ background:#9872ff;
  animation:move 1s infinite alternate ease-in-out
 }
-@keyframes move{from{transform:translateX(-20%)}to{transform:translateX(190%)}}
-footer{text-align:center;color:#737e96;padding:30px;font-size:12px}
+
+@keyframes move{
+ from{transform:translateX(-20%)}
+ to{transform:translateX(190%)}
+}
+
+footer{
+ text-align:center;
+ color:#737e96;
+ padding:30px;
+ font-size:12px
+}
+
 @media(max-width:700px){
  .layout{grid-template-columns:1fr}
  .intro h1{font-size:29px}
+ header{padding:18px 5%}
+ .logo{font-size:19px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -120,14 +231,16 @@ footer{text-align:center;color:#737e96;padding:30px;font-size:12px}
 </header>
 
 <main>
+
  <div class="intro">
-  <h1>AI Image Upscaler</h1>
-  <p>Upload an image. Select a model. Enhance your image.</p>
+  <h1>Image Upscaler</h1>
+  <p>Upload an image. Select a scale. Enhance your image.</p>
  </div>
 
  <div class="layout">
 
   <section class="panel">
+
    <h2>1. Upload image</h2>
 
    <label class="upload" for="fileInput">
@@ -136,7 +249,11 @@ footer{text-align:center;color:#737e96;padding:30px;font-size:12px}
     <small>PNG, JPG or WEBP · Maximum 20 MB</small>
    </label>
 
-   <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp">
+   <input
+    id="fileInput"
+    type="file"
+    accept="image/png,image/jpeg,image/webp"
+   >
 
    <div class="preview" id="sourcePreview">
     <img id="sourceImage" alt="Selected image">
@@ -145,109 +262,91 @@ footer{text-align:center;color:#737e96;padding:30px;font-size:12px}
 
    <div class="field" style="margin-top:18px">
     <label for="scale">Upscale amount</label>
+
     <select id="scale">
      <option value="2">2×</option>
      <option value="4" selected>4×</option>
      <option value="8">8×</option>
     </select>
    </div>
+
   </section>
 
   <section class="panel">
-   <h2>2. AI model</h2>
+
+   <h2>2. Processing</h2>
 
    <div class="field">
-    <label for="provider">Select provider</label>
-    <select id="provider">
-     <option value="realesrgan">Real-ESRGAN</option>
-     <option value="replicate">Replicate</option>
-     <option value="openai">OpenAI</option>
-     <option value="grok">Grok / xAI</option>
-     <option value="groq">Groq</option>
-     <option value="custom">Custom</option>
+    <label>Processing method</label>
+    <select id="method">
+     <option value="high">High quality resizing</option>
+     <option value="smooth">Smooth resizing</option>
     </select>
    </div>
 
    <div class="field">
-    <label for="apiBase">Provider API URL</label>
-    <input id="apiBase" type="url">
-   </div>
-
-   <button class="settings-toggle" id="toggleSettings">
-    ⚙ API key and backend settings
-   </button>
-
-   <div class="settings" id="settings">
-
-    <div class="field">
-     <label for="apiKey">API Key</label>
-     <div class="keyrow">
-      <input id="apiKey" type="password"
-       placeholder="Enter your API key" autocomplete="off">
-      <button class="secondary" id="showKey" type="button">SHOW</button>
-     </div>
-     <div class="hint">
-      Your key stays in page memory only. It is not stored in localStorage.
-     </div>
-    </div>
-
-    <div style="display:flex;gap:8px">
-     <button class="secondary" id="saveKey" type="button">Save key</button>
-     <button class="secondary" id="clearKey" type="button">Clear key</button>
-    </div>
-
-    <div class="field" style="margin-top:18px">
-     <label for="backendUrl">Your backend URL</label>
-     <input id="backendUrl" type="url"
-      placeholder="https://your-server.com">
-     <div class="hint">
-      Leave blank to use the same server hosting this page.
-     </div>
-    </div>
+    <label>Output format</label>
+    <select id="format">
+     <option value="image/png">PNG</option>
+     <option value="image/jpeg">JPG</option>
+    </select>
    </div>
 
    <button class="primary" id="generate" type="button">
     Generate Upscaled Image
    </button>
 
-   <div class="progress" id="progress"><div></div></div>
+   <div class="progress" id="progress">
+    <div></div>
+   </div>
+
    <div class="message" id="message"></div>
+
+   <p style="font-size:11px;color:#929bb0;line-height:1.6;margin-top:15px">
+    Processing happens directly in your browser.
+    No backend or API key required.
+   </p>
+
   </section>
+
  </div>
 
- <section class="panel result" >
+ <section class="panel result">
+
   <h2>3. Result</h2>
+
   <div class="empty" id="empty">
    Your upscaled image will appear here.
   </div>
 
   <div id="resultPreview">
-   <img id="resultImage" alt="Upscaled image">
-   <a class="download" id="download" download="pixelforge-upscaled.png">
+   <img id="resultImage" alt="Processed image">
+
+   <div class="fileinfo" id="resultInfo"></div>
+
+   <a
+    class="download"
+    id="download"
+    download="pixelforge-upscaled.png"
+   >
     Download image
    </a>
   </div>
+
  </section>
+
 </main>
 
-<footer>PIXELFORGE AI · Image processing only</footer>
+<footer>
+ PIXELFORGE AI · Browser-based image processing
+</footer>
 
 <script>
 "use strict";
 
 const $ = id => document.getElementById(id);
 
-const PROVIDERS = {
- realesrgan:"https://api.replicate.com/v1",
- replicate:"https://api.replicate.com/v1",
- openai:"https://api.openai.com/v1",
- grok:"https://api.x.ai/v1",
- groq:"https://api.groq.com/openai/v1",
- custom:""
-};
-
 let selectedFile = null;
-let apiKeyMemory = "";
 let sourceURL = null;
 let resultURL = null;
 
@@ -263,11 +362,18 @@ function clearMessage(){
 }
 
 function selectImage(file){
+
  if(!file)return;
 
  clearMessage();
 
- if(!["image/png","image/jpeg","image/webp"].includes(file.type)){
+ const allowed=[
+  "image/png",
+  "image/jpeg",
+  "image/webp"
+ ];
+
+ if(!allowed.includes(file.type)){
   message("Please choose a PNG, JPG or WEBP image.","error");
   return;
  }
@@ -280,167 +386,191 @@ function selectImage(file){
  selectedFile=file;
 
  if(sourceURL)URL.revokeObjectURL(sourceURL);
+
  sourceURL=URL.createObjectURL(file);
 
  $("sourceImage").src=sourceURL;
- $("fileInfo").textContent=file.name+" · "+(file.size/1024/1024).toFixed(2)+" MB";
+ $("fileInfo").textContent=
+  file.name+" · "+(file.size/1024/1024).toFixed(2)+" MB";
+
  $("sourcePreview").style.display="block";
 
- if(resultURL)URL.revokeObjectURL(resultURL);
- resultURL=null;
- $("resultPreview").style.display="none";
- $("empty").style.display="flex";
+ clearResult();
 
  message("Image uploaded successfully.","success");
+}
+
+function clearResult(){
+
+ if(resultURL){
+  URL.revokeObjectURL(resultURL);
+  resultURL=null;
+ }
+
+ $("resultPreview").style.display="none";
+ $("empty").style.display="flex";
 }
 
 $("fileInput").addEventListener("change",e=>{
  selectImage(e.target.files[0]);
 });
 
-$("provider").addEventListener("change",()=>{
- $("apiBase").value=PROVIDERS[$("provider").value];
- message("Provider URL automatically filled.","success");
-});
-
-$("apiBase").value=PROVIDERS[$("provider").value];
-
-$("toggleSettings").addEventListener("click",()=>{
- $("settings").classList.toggle("open");
-});
-
-$("showKey").addEventListener("click",()=>{
- const input=$("apiKey");
- input.type=input.type==="password"?"text":"password";
- $("showKey").textContent=input.type==="password"?"SHOW":"HIDE";
-});
-
-$("saveKey").addEventListener("click",()=>{
- const value=$("apiKey").value.trim();
- if(!value){
-  message("Enter your API key first.","error");
-  return;
- }
- apiKeyMemory=value;
- $("apiKey").type="password";
- $("showKey").textContent="SHOW";
- message("API key saved temporarily. It remains masked.","success");
-});
-
-$("clearKey").addEventListener("click",()=>{
- apiKeyMemory="";
- $("apiKey").value="";
- $("apiKey").type="password";
- $("showKey").textContent="SHOW";
- message("API key cleared.","success");
-});
-
-function endpoint(){
- const raw=$("backendUrl").value.trim();
- try{
-  const base=raw?new URL(raw):new URL(window.location.href);
-  if(!["http:","https:"].includes(base.protocol))return null;
-  return new URL("/api/upscale",base).href;
- }catch{return null;}
-}
-
 function setBusy(busy){
+
  $("generate").disabled=busy;
- $("generate").textContent=busy?"Processing...":"Generate Upscaled Image";
- $("progress").style.display=busy?"block":"none";
+
+ $("generate").textContent=
+  busy?"Processing...":"Generate Upscaled Image";
+
+ $("progress").style.display=
+  busy?"block":"none";
 }
 
-function displayResult(blob){
+function displayResult(blob,width,height){
+
  if(resultURL)URL.revokeObjectURL(resultURL);
+
  resultURL=URL.createObjectURL(blob);
+
  $("resultImage").src=resultURL;
  $("download").href=resultURL;
+
+ const extension=blob.type==="image/jpeg"?"jpg":"png";
+
+ $("download").download=
+  "pixelforge-upscaled."+extension;
+
+ $("resultInfo").textContent=
+  width+" × "+height+" pixels · "+
+  (blob.size/1024/1024).toFixed(2)+" MB";
+
  $("resultPreview").style.display="block";
  $("empty").style.display="none";
 }
 
-$("generate").addEventListener("click",async()=>{
- clearMessage();
+function loadImage(file){
+
+ return new Promise((resolve,reject)=>{
+
+  const img=new Image();
+
+  img.onload=()=>resolve(img);
+  img.onerror=()=>reject(
+   new Error("Could not read the selected image.")
+  );
+
+  img.src=sourceURL;
+
+ });
+}
+
+async function upscale(){
 
  if(!selectedFile){
-  message("Upload an image before generating.","error");
+  message("Upload an image first.","error");
   $("fileInput").click();
   return;
  }
 
- if(!apiKeyMemory){
-  $("settings").classList.add("open");
-  message("Enter and save your API key first.","error");
+ const scale=Number($("scale").value);
+
+ if(![2,4,8].includes(scale)){
+  message("Invalid upscale amount.","error");
   return;
  }
-
- const url=endpoint();
- if(!url){
-  $("settings").classList.add("open");
-  message("Your backend URL is invalid.","error");
-  return;
- }
-
- const form=new FormData();
- form.append("image",selectedFile);
- form.append("provider",$("provider").value);
- form.append("providerBaseUrl",$("apiBase").value.trim());
- form.append("scale",$("scale").value);
 
  setBusy(true);
- message("Processing image. Please wait...","info");
+ clearMessage();
+
+ message("Preparing your image...","info");
 
  try{
-  const response=await fetch(url,{
-   method:"POST",
-   headers:{"Authorization":"Bearer "+apiKeyMemory},
-   body:form
+
+  const img=await loadImage(selectedFile);
+
+  const width=img.naturalWidth*scale;
+  const height=img.naturalHeight*scale;
+
+  // Protect mobile devices from excessive memory use.
+  const maxPixels=40000000;
+
+  if(width*height>maxPixels){
+   throw new Error(
+    "Output is too large for safe browser processing. Try a smaller scale."
+   );
+  }
+
+  message("Processing image. Please wait...","info");
+
+  // Yield briefly so the progress indicator can render.
+  await new Promise(resolve=>setTimeout(resolve,100));
+
+  const canvas=document.createElement("canvas");
+
+  canvas.width=width;
+  canvas.height=height;
+
+  const ctx=canvas.getContext("2d");
+
+  if(!ctx){
+   throw new Error("Canvas is not supported by your browser.");
+  }
+
+  const method=$("method").value;
+
+  ctx.imageSmoothingEnabled=true;
+
+  ctx.imageSmoothingQuality=
+   method==="high"?"high":"medium";
+
+  ctx.drawImage(img,0,0,width,height);
+
+  const format=$("format").value;
+
+  const blob=await new Promise(resolve=>{
+   canvas.toBlob(resolve,format,0.95);
   });
 
-  if(!response.ok){
-   let detail="HTTP "+response.status;
-   try{
-    const data=await response.json();
-    detail=data.error||data.message||detail;
-   }catch{}
-   throw new Error(detail);
+  if(!blob){
+   throw new Error("Could not create the output image.");
   }
 
-  const contentType=response.headers.get("content-type")||"";
+  displayResult(blob,width,height);
 
-  if(contentType.includes("application/json")){
-   const data=await response.json();
-   if(data.error)throw new Error(data.error);
-   if(!data.imageUrl)throw new Error("Backend did not return imageUrl.");
+  message(
+   "Image successfully processed. Your download is ready.",
+   "success"
+  );
 
-   const imageResponse=await fetch(data.imageUrl);
-   if(!imageResponse.ok)throw new Error("Could not retrieve result image.");
-
-   const blob=await imageResponse.blob();
-   if(!blob.type.startsWith("image/"))throw new Error("Result is not an image.");
-   displayResult(blob);
-  }else{
-   const blob=await response.blob();
-   if(!blob.type.startsWith("image/"))throw new Error("Backend did not return an image.");
-   displayResult(blob);
-  }
-
-  message("Image successfully upscaled. Download it below.","success");
+  canvas.width=0;
+  canvas.height=0;
 
  }catch(error){
+
   console.error(error);
-  message("Processing failed: "+error.message+
-   ". Check your server's POST /api/upscale route.","error");
+
+  message(
+   error.message || "Image processing failed.",
+   "error"
+  );
+
  }finally{
+
   setBusy(false);
+
  }
-});
+}
+
+$("generate").addEventListener("click",upscale);
 
 window.addEventListener("pagehide",()=>{
- apiKeyMemory="";
+
  if(sourceURL)URL.revokeObjectURL(sourceURL);
  if(resultURL)URL.revokeObjectURL(resultURL);
+
 });
+
 </script>
+
 </body>
 </html>
